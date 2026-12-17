@@ -7,9 +7,14 @@ import (
 
 var dbs = []map[string]string{{}}
 
+var argCounts = map[string]int{`SET`: 2, `GET`: 1, `EXISTS`: 1, `UNSET`: 1}
+
 // RunDBCommand solves the problem in O(1) time and O(n) space.
 func RunDBCommand(cmd string) string {
 	splitCmd := strings.Split(cmd, " ")
+	if len(splitCmd)-1 < argCounts[splitCmd[0]] {
+		return ""
+	}
 	switch splitCmd[0] {
 	case `SET`:
 		set(splitCmd[1], splitCmd[2])

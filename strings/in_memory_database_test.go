@@ -12,6 +12,7 @@ TestInMemoryDictionary tests solution(s) with the following signature and proble
 
 Write an in memory database that stores string key-value pairs and supports SET, GET, EXISTS,
 and UNSET commands. It should also allow transactions with BEGIN, COMMIT and ROLLBACK commands.
+A command that is missing arguments outputs nothing.
 
 For example:
 
@@ -45,6 +46,7 @@ func TestInMemoryDictionary(t *testing.T) {
 	tests := []struct {
 		input, allOutputs string
 	}{
+		{"SET A\nGET\nEXISTS\nUNSET\nGET A", "nil"},
 		{"EXISTS A\nSET A 1\nGET A", "false 1"},
 		{"EXISTS A\nSET A 1\nGET A\nEXISTS A\nUNSET A\nGET A\nEXISTS A", "false 1 true nil false"},
 		{"GET A\nBEGIN\nSET A 1\nGET A\nROLLBACK\nGET A", "nil 1 nil"},
